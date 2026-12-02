@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>MEME BALL BATTLE</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&display=swap">
+<style>
+:root{--ink:#0c0a1c;--panel:#23204a;--card:#302b5c;--dim:#afaad7;--yellow:#ffc828;--pink:#ff4b8c;--blue:#3791ff;--green:#32cd78;--red:#f04650;--purple:#915aff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;background:#12102a;color:#fff;font-family:Fredoka,Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+body{background:linear-gradient(#4b2d8c,#12102a)}
+[hidden]{display:none!important}
+#root{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;contain:layout style}
+button,input{font:inherit;color:#fff}
+.btn{border:3px solid var(--ink);border-radius:16px;background:var(--blue);font-size:22px;padding:10px 22px;cursor:pointer;white-space:pre-line;text-shadow:-1.5px -1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px 1.5px 0 var(--ink);box-shadow:0 5px 0 var(--ink);transition:transform .1s;font-weight:700}
+.btn:hover{transform:scale(1.05)}.btn:active{transform:translateY(4px) scale(.97);box-shadow:0 1px 0 var(--ink)}
+.blue{background:var(--blue)}.pink{background:var(--pink)}.green{background:var(--green)}.red{background:var(--red)}.purple{background:var(--purple)}.yellow{color:var(--yellow)}.btn.yellow{background:var(--yellow);color:#fff}.ink{background:var(--ink)}.card2{background:var(--card)}
+.btn.big{font-size:28px;min-width:230px;min-height:74px}.btn.small{font-size:19px;padding:5px 18px}
+.dim{color:var(--dim)}.center{text-align:center}.row{display:flex}.row.mid{justify-content:center;gap:18px;margin:12px 0}
+p{white-space:pre-line;line-height:1.4}
+.logo{position:absolute;top:50px;width:100%;text-align:center;font-size:68px;color:var(--yellow);-webkit-text-stroke:10px var(--ink);paint-order:stroke fill}
+.sub{position:absolute;top:138px;width:100%;text-align:center;font-size:24px;color:var(--dim)}
+#coins,#record,#myName{position:absolute;right:30px;width:260px;text-align:center;border-radius:30px;background:var(--ink)}
+#coins{top:18px;height:56px;line-height:50px;font-size:30px;color:var(--yellow);border:3px solid var(--yellow)}
+#record{top:84px;height:44px;line-height:44px;font-size:20px;background:var(--panel)}
+#myName{right:auto;left:30px;top:18px;height:48px;line-height:48px;font-size:22px}
+nav{position:absolute;top:190px;display:flex;flex-direction:column;gap:18px;width:240px}
+nav.left{left:40px}nav.right{right:40px}nav .btn{height:74px;font-size:27px}
+.stage{position:absolute;left:470px;top:188px;width:340px;height:340px;border-radius:50%;border:6px solid var(--purple);background:#23204a88;display:grid;place-items:center;box-shadow:0 0 60px #915aff66}
+#hero{animation:float 2.8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(5deg)}}
+#heroName{position:absolute;top:538px;width:100%;text-align:center;font-size:30px}
+.play{position:absolute;bottom:30px;width:100%;display:flex;justify-content:center;align-items:center;gap:30px}
+.play .btn{height:92px;width:280px;font-size:32px}.play .green{height:106px;width:360px;font-size:42px}
+.ball{border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;overflow:hidden;flex:none;line-height:1}
+.ball span{text-shadow:none}.ball img,.ball video{width:92%;height:92%;object-fit:cover;border-radius:50%;pointer-events:none}
+#modal,#popup{position:absolute;inset:0;pointer-events:none}#modal{z-index:10}#popup{z-index:15}
+.shade{position:absolute;inset:0;background:#0c0a1c99;box-shadow:0 0 0 100vmax #0c0a1c99;display:grid;place-items:center;pointer-events:auto}
+.shade.dark{background:#0c0a1ceb;box-shadow:0 0 0 100vmax #0c0a1ceb;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px}
+.window{position:relative;width:1000px;height:620px;background:var(--panel);border:5px solid var(--purple);border-radius:24px;padding:18px 30px;animation:pop .22s ease-out}
+.window>h2{font-size:36px;color:var(--yellow);margin-bottom:16px}
+.btn.close{position:absolute;right:18px;top:16px;padding:6px 18px}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+.panel{background:var(--card);border-radius:18px;padding:16px}
+.panel.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+h3{font-size:28px}
+.odds{display:flex;justify-content:space-between;width:100%;padding:12px 18px;border:3px solid transparent;border-radius:14px;background:var(--ink);font-size:24px}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.grid{display:flex;flex-wrap:wrap;align-content:flex-start;gap:12px;overflow-y:auto;padding:5px}
+.card{width:140px;height:170px;border:4px solid;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.card.locked{background:var(--ink)}.card b{font-size:16px}.card small{font-size:14px}.unknown{font-size:56px;height:88px}
+.detail{width:290px;height:445px;gap:5px!important;text-align:center;padding:10px 16px}.detail .ball{width:104px!important;height:104px!important}.detail .ball span{font-size:58px!important}.detail p{font-size:17px;line-height:1.3}.detail .btn{width:100%;font-size:19px;padding:5px}
+.quest{display:flex;align-items:center;gap:30px;height:128px;margin-bottom:16px;padding:16px 28px}.quest .btn{width:220px}
+.progress{position:relative;height:30px;background:var(--ink);border-radius:15px;margin-top:14px;overflow:hidden}.progress i{display:block;height:100%;background:var(--green)}.progress span{position:absolute;inset:0;text-align:center;line-height:30px}
+.history{height:440px;overflow-y:auto;margin-top:16px;display:flex;flex-direction:column;gap:8px}.history .odds{border:0;min-height:52px;font-size:21px}
+input{background:var(--ink);border:3px solid var(--purple);border-radius:14px;padding:12px 20px;font-size:24px;width:340px;text-align:center;user-select:text;-webkit-user-select:text}
+.code{font-size:64px;letter-spacing:10px;background:var(--ink);padding:6px 30px;border-radius:18px;user-select:text;-webkit-user-select:text}
+.step{display:flex;align-items:center;gap:26px;height:88px;margin-bottom:14px}.step i{width:56px;height:56px;border-radius:50%;background:var(--yellow);color:var(--ink);font-style:normal;font-size:30px;display:grid;place-items:center}.step b{font-size:28px;color:var(--yellow);width:80px}.step span{font-size:23px}
+.egg{font-size:150px;animation:wobble .2s linear infinite}@keyframes wobble{25%{transform:rotate(14deg)}75%{transform:rotate(-14deg)}}
+.results{display:grid;grid-template-columns:repeat(5,188px);gap:18px}.results.single{grid-template-columns:320px}
+.reveal{background:var(--card);border:5px solid;border-radius:20px;height:244px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;animation:pop .35s cubic-bezier(.2,1.6,.4,1) backwards}
+.reveal em{font-style:normal;color:var(--dim)}.single .reveal{height:420px;font-size:30px;gap:12px}
+#toasts{position:absolute;bottom:6px;left:340px;width:600px;z-index:20;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:var(--ink);border:3px solid var(--yellow);border-radius:14px;padding:12px;text-align:center;font-size:22px;animation:pop .2s}.toast.bad{border-color:var(--red)}
+#battle{position:absolute;inset:0}
+.hud{position:absolute;left:240px;top:14px;width:800px;height:94px;background:var(--panel);border:4px solid var(--ink);border-radius:18px;display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.side{width:320px;display:flex;flex-direction:column;gap:7px;font-size:23px}.side:last-child{text-align:right}.n0{color:#4aa5ff}.n1{color:var(--pink)}
+.score{font-size:40px;color:var(--yellow)}
+.hpbar{position:relative;height:30px;background:var(--ink);border-radius:10px;overflow:hidden;border:3px solid var(--ink)}.hpbar i{display:block;height:100%;width:100%;transition:width .12s}.f0{background:var(--blue)}.f1{background:var(--pink)}.hpbar span{position:absolute;inset:0;text-align:center;font-size:16px;line-height:24px;text-shadow:0 0 4px #000}
+.arena{position:absolute;left:370px;top:124px;width:540px;height:540px;border-radius:20px;outline:6px solid var(--purple);background:repeating-linear-gradient(90deg,#ffffff0d 0 2px,transparent 2px 90px),repeating-linear-gradient(#ffffff0d 0 2px,transparent 2px 90px),#1a1637;overflow:hidden;touch-action:none;box-shadow:0 0 50px #915aff66}
+.actor,.shot,.zone,.float,.burst,.beam,.aim{position:absolute;pointer-events:none}
+.actor{z-index:4;width:0;height:0;transition:left .06s linear,top .06s linear}
+.actor .ball{transition:transform .2s;position:absolute;translate:-50% -50%;outline:4px solid var(--blue);outline-offset:3px}.actor.p1 .ball{outline-color:var(--pink)}
+.tag{position:absolute;bottom:36px;translate:-50% 0;white-space:nowrap;font-size:20px}
+.shot{z-index:5;translate:-50% -50%;line-height:1;transition:left .06s linear,top .06s linear}
+.zone{z-index:2;translate:-50% -50%;border-radius:50%;border:3px solid var(--blue);display:grid;place-items:center;font-size:30px}.zone.o1{border-color:var(--pink)}.zone.bomb{background:#f0465055}.zone.poison{background:#32cd7855}
+.float{z-index:7;translate:-50% -50%;font-size:28px;font-weight:700;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;animation:rise .75s forwards}.float.big{font-size:60px;-webkit-text-stroke:0}
+@keyframes rise{to{transform:translateY(-50px);opacity:0}}
+.burst{z-index:6;translate:-50% -50%;width:90px;height:90px;border-radius:50%;background:#fff;animation:burst .4s forwards}.burst.boom{width:210px;height:210px;background:var(--yellow)}
+@keyframes burst{from{transform:scale(.1)}to{transform:scale(1);opacity:0}}
+.beam{z-index:6;width:900px;height:24px;margin-top:-12px;transform-origin:0 50%;border-radius:12px;background:#50ffb4;box-shadow:0 0 24px #50ffb4;opacity:.9}
+.aim{z-index:3;width:150px;height:8px;margin-top:-4px;transform-origin:0 50%;background:var(--yellow);border-radius:4px}.aim i{position:absolute;right:-13px;top:-9px;width:26px;height:26px;border-radius:50%;background:var(--yellow)}
+.status{position:absolute;left:30px;top:150px;width:310px;text-align:center;font-size:30px;color:var(--yellow);white-space:pre-line}
+.timer{position:absolute;left:30px;top:270px;width:310px;text-align:center;font-size:80px}
+.emotes{position:absolute;left:950px;top:150px;width:290px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center}.emotes p{width:100%;text-align:center}.btn.emote{width:80px;height:80px;font-size:38px;padding:0;text-shadow:none}
+.btn.leave{position:absolute;right:40px;bottom:34px;width:240px;height:60px}
+.overlay{position:absolute;inset:0;z-index:8;display:grid;place-items:center;pointer-events:none}.overlay>*{pointer-events:auto;animation:pop .25s}
+.pickbox{position:relative;width:920px;background:var(--panel);border:5px solid var(--yellow);border-radius:24px;padding:18px;text-align:center;margin-top:60px}.pickbox h2{color:var(--yellow);font-size:32px}
+.picktime{position:absolute;right:30px;top:16px;font-size:40px;color:var(--pink)}
+.choice{width:260px;height:324px;background:var(--card);border:5px solid;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .12s}.choice:hover{transform:translateY(-8px)}.choice b{font-size:27px}.choice small{font-size:17px}.choice p{font-size:18px;padding:0 10px}
+.banner{min-width:620px;background:#0c0a1cee;border:6px solid;border-radius:24px;padding:20px 30px;text-align:center}.banner h1{font-size:72px}.banner p{font-size:28px}
+#ver{position:absolute;left:10px;bottom:6px;font-size:13px;color:#ffffff66}
+#rotate{display:none;position:fixed;top:12px;width:100%;text-align:center;font-size:16px;color:var(--dim);z-index:30}
+@media (orientation:portrait){#rotate{display:block}}
+</style>
+</head>
+<body>
+<div id="rotate">📱 가로로 돌리면 더 크게 보여요</div>
+<div id="root">
+  <main id="lobby">
+    <h1 class="logo">MEME BALL BATTLE</h1>
+    <p class="sub">밈을 뽑고, 친구와 붙어라!</p>
+    <div id="myName"></div>
+    <div id="coins"></div>
+    <div id="record"></div>
+    <nav class="left">
+      <button class="btn pink" id="m-gacha">🎰 뽑기</button>
+      <button class="btn blue" id="m-inv">🎒 내 볼</button>
+      <button class="btn purple" id="m-dex">📖 도감</button>
+      <button class="btn green" id="m-quest">📜 퀘스트</button>
+    </nav>
+    <nav class="right">
+      <button class="btn yellow" id="daily"></button>
+      <button class="btn card2" id="m-record">🏆 내 전적</button>
+      <button class="btn card2" id="m-set">⚙️ 설정 · 코드</button>
+      <button class="btn card2" id="m-help">❓ 게임 방법</button>
+    </nav>
+    <div class="stage"><div id="hero"></div></div>
+    <div id="heroName"></div>
+    <div class="play">
+      <button class="btn blue" id="m-bot">🤖 봇 연습</button>
+      <button class="btn green" id="m-friend">⚔️ 친구 대결</button>
+    </div>
+  </main>
+  <section id="battle" hidden></section>
+  <div id="modal"></div>
+  <div id="popup"></div>
+  <div id="toasts"></div>
+  <div id="ver">v0.3</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>
+window.CONFIG = {
+  startCoins: 600, starters: ["laugh", "stone", "cool"],
+  rollCost: 100, roll10Cost: 900, pity: 30,
+  reward: { pvpWin: 120, pvpLose: 40, botWin: 60, botLose: 20 },
+  daily: [150, 200, 250, 300, 400, 500, 800],
+  codes: { WELCOME: 500, MEME: 300 },
+  roundsToWin: 2, pickTime: 12, aimTime: 8, roundEndTime: 3, suddenDeath: 25, roundLimit: 55,
+  arena: 600, maxLevel: 5, levelBonus: 0.08,
+  rarityOrder: ["Common", "Rare", "Epic", "Legendary", "Mythic"],
+  rarity: {
+    Common: { name: "일반", chance: 55, color: "#a5afc3", rank: 1 },
+    Rare: { name: "희귀", chance: 28, color: "#46a0ff", rank: 2 },
+    Epic: { name: "영웅", chance: 12, color: "#b45fff", rank: 3 },
+    Legendary: { name: "전설", chance: 4, color: "#ffb428", rank: 4 },
+    Mythic: { name: "신화", chance: 1, color: "#ff466e", rank: 5 },
+  },
+  quests: [
+    { id: "play", name: "배틀 3번 하기", goal: 3, reward: 150 },
+    { id: "win", name: "배틀 2번 이기기", goal: 2, reward: 200 },
+    { id: "roll", name: "볼 5번 뽑기", goal: 5, reward: 100 },
+  ],
+  emotes: ["😂", "💀", "🔥", "😭", "👍", "🤡"],
+};
+</script>
+<script>
+// 밈 캐릭터 목록. 새 캐릭터 = memes/ 폴더에 파일을 넣고 아래에 항목 하나 추가.
+// media: "" 이면 이모지, 아니면 "memes/파일.gif" (gif, webp, png, jpg, mp4, webm)
+// 사진이 없으면 자동으로 이모지가 표시됩니다.
+// ability: throw(투척·공중부양) shoot dash laser bomb poison freeze vampire spike shield heal minion giant
+window.MEMES = [
+  { id: "laugh", name: "폭소 볼", emoji: "😂", rarity: "Common", color: [255,205,60], hp: 90, speed: 260, damage: 7.2, radius: 36, ability: "shoot", cd: 1.6,
+    desc: "눈물 방울 3발을 발사", media: "" },
+  { id: "stone", name: "무표정 석상 볼", emoji: "🗿", rarity: "Common", color: [130,135,145], hp: 161, speed: 190, damage: 13.3, radius: 42, ability: "shield", cd: 5,
+    desc: "주기적으로 무적 방패", media: "" },
+  { id: "cool", name: "선글라스 볼", emoji: "😎", rarity: "Common", color: [70,190,255], hp: 101, speed: 300, damage: 11.2, radius: 34, ability: "dash", cd: 2.6,
+    desc: "상대에게 돌진", media: "" },
+  { id: "sob", name: "대성통곡 볼", emoji: "😭", rarity: "Common", color: [90,140,255], hp: 146, speed: 240, damage: 11.3, radius: 36, ability: "heal", cd: 4,
+    desc: "울면서 체력 회복", media: "" },
+  { id: "clown", name: "광대 볼", emoji: "🤡", rarity: "Rare", color: [255,90,90], hp: 85, speed: 255, damage: 6.2, radius: 36, ability: "bomb", cd: 2.4,
+    desc: "깜짝 폭탄을 설치", media: "" },
+  { id: "cold", name: "꽁꽁 볼", emoji: "🥶", rarity: "Rare", color: [130,220,255], hp: 126, speed: 250, damage: 10.9, radius: 36, ability: "freeze", cd: 2.8,
+    desc: "얼음탄으로 상대를 느리게", media: "" },
+  { id: "sick", name: "우웩 볼", emoji: "🤢", rarity: "Rare", color: [110,200,80], hp: 116, speed: 270, damage: 7.6, radius: 36, ability: "poison", cd: 0.9,
+    desc: "지나간 자리에 독 장판", media: "" },
+  { id: "angry", name: "분노 볼", emoji: "😡", rarity: "Epic", color: [235,60,50], hp: 128, speed: 290, damage: 13.6, radius: 38, ability: "spike", cd: 3,
+    desc: "가시를 세워 충돌 데미지 2.5배", media: "" },
+  { id: "ghost", name: "유령 볼", emoji: "👻", rarity: "Epic", color: [190,170,255], hp: 114, speed: 265, damage: 8.9, radius: 36, ability: "minion", cd: 3,
+    desc: "추적하는 꼬마 유령 소환", media: "" },
+  { id: "devil", name: "악마 볼", emoji: "😈", rarity: "Epic", color: [150,60,200], hp: 136, speed: 285, damage: 14.3, radius: 37, ability: "vampire", cd: 3,
+    desc: "충돌할 때 체력 흡수", media: "" },
+  { id: "alien", name: "외계인 볼", emoji: "👽", rarity: "Legendary", color: [60,255,170], hp: 121, speed: 250, damage: 9.5, radius: 37, ability: "laser", cd: 3,
+    desc: "조준 후 강력한 레이저", media: "" },
+  { id: "skull", name: "해골 웃음 볼", emoji: "💀", rarity: "Legendary", color: [225,230,240], hp: 94, speed: 275, damage: 7.8, radius: 38, ability: "minion", cd: 2,
+    desc: "해골 부하를 빠르게 소환", media: "" },
+  { id: "king", name: "밈의 왕 볼", emoji: "👑", rarity: "Mythic", color: [255,80,150], hp: 159, speed: 260, damage: 12.7, radius: 40, ability: "giant", cd: 4.5,
+    desc: "거대화하며 광역 탄막", media: "" },
+  { id: "joowon", name: "나는 주원", emoji: "🧑", rarity: "Epic", color: [150,200,170], hp: 130, speed: 250, damage: 6.25, radius: 38, ability: "throw", cd: 3,
+    desc: "3초마다 '나는 주원' 투척! 맞으면 떴다가 20 데미지+기절 0.7초", media: "memes/joowon.jpg" },
+  // ↓ 여기에 새 밈 추가
+];
+</script>
+<script>
+// 2D 배틀 시뮬레이션 (화면과 무관한 순수 계산)
+(function () {
+  const C = window.CONFIG;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  class Sim {
+    constructor(memeA, lvA, angA, memeB, lvB, angB) {
+      this.time = 0; this.shots = []; this.zones = []; this.events = []; this.nextId = 0; this.touch = 0;
+      this.balls = [this.make(memeA, lvA, 130, angA), this.make(memeB, lvB, C.arena - 130, angB)];
+    }
+    make(m, level, x, angle) {
+      const mult = 1 + C.levelBonus * (level - 1);
+      return { m, x, y: C.arena / 2, vx: Math.cos(angle) * m.speed, vy: Math.sin(angle) * m.speed,
+        hp: m.hp * mult, max: m.hp * mult, mult, r: m.radius, cd: m.cd * 0.7,
+        shield: 0, slow: 0, spike: 0, giant: 0, drain: 0, charge: 0, chargeAngle: 0, hit: 0, air: 0, airDmg: 0, stun: 0 };
+    }
+    event(k, x, y, v, w) { this.events.push({ k, x: Math.round(x), y: Math.round(y), v, w }); }
+    damage(i, amount) {
+      const b = this.balls[i];
+      if (b.shield > 0 || b.hp <= 0) return 0;
+      if (this.time > C.suddenDeath) amount *= 1 + (this.time - C.suddenDeath) * 0.12;
+      b.hp = Math.max(0, b.hp - amount); b.hit = 0.15;
+      this.event("dmg", b.x, b.y - b.r, Math.max(1, Math.round(amount)), i);
+      return amount;
+    }
+    shot(owner, x, y, angle, speed, dmg, r, kind, life, homing) {
+      if (this.shots.length >= 40) return;
+      this.shots.push({ id: ++this.nextId, owner, x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, dmg, r, kind, life, homing, speed });
+    }
+    zone(owner, x, y, r, dmg, kind, life, arm) {
+      if (this.zones.length >= 24) this.zones.shift();
+      this.zones.push({ id: ++this.nextId, owner, x, y, r, dmg, kind, life, arm: arm || 0, tick: 0 });
+    }
+    ability(i) {
+      const b = this.balls[i], e = this.balls[1 - i], a = b.m.ability;
+      const aim = Math.atan2(e.y - b.y, e.x - b.x), d = b.m.damage * b.mult;
+      if (a === "shoot") [-1, 0, 1].forEach(k => this.shot(i, b.x, b.y, aim + k * 0.22, 430, d * 0.65, 10, "tear", 2.2));
+      else if (a === "dash") { b.vx = Math.cos(aim) * b.m.speed * 2.6; b.vy = Math.sin(aim) * b.m.speed * 2.6; b.spike = 0.7; }
+      else if (a === "laser") { b.charge = 0.7; b.chargeAngle = aim; }
+      else if (a === "bomb") this.zone(i, b.x, b.y, 55, d * 2.4, "bomb", 7, 0.6);
+      else if (a === "poison") this.zone(i, b.x, b.y, 42, d * 0.9, "poison", 4);
+      else if (a === "freeze") this.shot(i, b.x, b.y, aim, 400, d, 15, "ice", 2.5);
+      else if (a === "throw") this.shot(i, b.x, b.y, aim, 380, 0, 18, "joowon", 2.5);
+      else if (a === "vampire") b.drain = 1.6;
+      else if (a === "spike") b.spike = 1.5;
+      else if (a === "shield") b.shield = 1.4;
+      else if (a === "heal") { const amt = b.max * 0.08; b.hp = Math.min(b.max, b.hp + amt); this.event("heal", b.x, b.y - b.r, Math.floor(amt), i); }
+      else if (a === "minion") this.shot(i, b.x, b.y, Math.random() * 6.28, 210, d, 14, "minion", 5, true);
+      else if (a === "giant") { b.giant = 2; for (let k = 0; k < 8; k++) this.shot(i, b.x, b.y, k * Math.PI / 4, 330, d * 0.7, 11, "star", 2); }
+    }
+    step(dt) {
+      this.time += dt;
+      const S = C.arena;
+      this.balls.forEach((b, i) => {
+        const e = this.balls[1 - i];
+        for (const k of ["shield", "slow", "spike", "giant", "drain", "hit"]) b[k] = Math.max(0, b[k] - dt);
+        b.r = b.m.radius * (b.giant > 0 ? 1.45 : 1);
+        if (b.air > 0) { // 공중에 떠 있는 동안: 움직이지도 공격하지도 못함, 내려오면 데미지 + 기절
+          b.air -= dt;
+          if (b.air <= 0) { this.damage(i, b.airDmg); b.stun = 0.7; this.event("slam", b.x, b.y, 0, i); }
+          return;
+        }
+        if (b.stun > 0) { b.stun -= dt; return; }
+        b.cd -= dt;
+        if (b.cd <= 0) { b.cd = b.m.cd; this.ability(i); }
+        if (b.charge > 0) {
+          b.charge -= dt;
+          if (b.charge <= 0) {
+            const dx = Math.cos(b.chargeAngle), dy = Math.sin(b.chargeAngle), rx = e.x - b.x, ry = e.y - b.y;
+            if (rx * dx + ry * dy > 0 && Math.abs(rx * dy - ry * dx) < e.r + 14) this.damage(1 - i, b.m.damage * b.mult * 2.4);
+            this.event("beam", b.x, b.y, b.chargeAngle, i);
+          }
+        }
+        let sp = Math.hypot(b.vx, b.vy);
+        if (sp < 1) { b.vx = b.m.speed; b.vy = b.m.speed * 0.5; sp = b.m.speed * 1.118; }
+        const want = b.m.speed * (b.slow > 0 ? 0.5 : 1), next = sp + (want - sp) * Math.min(1, dt * 3);
+        b.vx = b.vx / sp * next; b.vy = b.vy / sp * next;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.x < b.r) b.vx = Math.abs(b.vx);
+        if (b.x > S - b.r) b.vx = -Math.abs(b.vx);
+        if (b.y < b.r) b.vy = Math.abs(b.vy);
+        if (b.y > S - b.r) b.vy = -Math.abs(b.vy);
+        b.x = clamp(b.x, b.r, S - b.r); b.y = clamp(b.y, b.r, S - b.r);
+      });
+
+      const [a, c] = this.balls;
+      let dx = c.x - a.x, dy = c.y - a.y, dist = Math.hypot(dx, dy);
+      this.touch = Math.max(0, this.touch - dt);
+      if (dist < a.r + c.r && a.air <= 0 && c.air <= 0) {
+        if (dist < 0.001) { dx = 1; dy = 0; dist = 1; }
+        const nx = dx / dist, ny = dy / dist, push = (a.r + c.r - dist) / 2;
+        a.x -= nx * push; a.y -= ny * push; c.x += nx * push; c.y += ny * push;
+        a.vx = -nx * a.m.speed; a.vy = -ny * a.m.speed; c.vx = nx * c.m.speed; c.vy = ny * c.m.speed;
+        for (const b of this.balls) {
+          const t = (Math.random() - 0.5) * 1.2, cs = Math.cos(t), sn = Math.sin(t);
+          [b.vx, b.vy] = [b.vx * cs - b.vy * sn, b.vx * sn + b.vy * cs];
+        }
+        if (this.touch <= 0) {
+          this.touch = 0.25;
+          this.balls.forEach((b, i) => {
+            const dealt = this.damage(1 - i, b.m.damage * b.mult * (b.spike > 0 ? 2.5 : 1) * 0.8);
+            if (b.drain > 0 && dealt > 0) { b.hp = Math.min(b.max, b.hp + dealt * 1.2); this.event("heal", b.x, b.y - b.r, Math.floor(dealt * 1.2), i); }
+          });
+          this.event("clash", (a.x + c.x) / 2, (a.y + c.y) / 2, 0, -1);
+        }
+      }
+
+      for (let k = this.shots.length - 1; k >= 0; k--) {
+        const s = this.shots[k], ei = 1 - s.owner, e = this.balls[ei];
+        s.life -= dt;
+        if (s.homing) {
+          const hx = e.x - s.x, hy = e.y - s.y, h = Math.max(1, Math.hypot(hx, hy));
+          s.vx += (hx / h * s.speed - s.vx) * Math.min(1, dt * 2.5);
+          s.vy += (hy / h * s.speed - s.vy) * Math.min(1, dt * 2.5);
+        }
+        s.x += s.vx * dt; s.y += s.vy * dt;
+        if (Math.hypot(e.x - s.x, e.y - s.y) < e.r + s.r) {
+          if (s.kind === "joowon") {
+            if (e.shield <= 0 && e.air <= 0) { e.air = 1.0; e.airDmg = 20 * this.balls[s.owner].mult; this.event("lift", e.x, e.y - e.r, 0, ei); }
+          } else this.damage(ei, s.dmg);
+          if (s.kind === "ice" && e.shield <= 0) e.slow = 2;
+          this.shots.splice(k, 1);
+        } else if (s.life <= 0 || s.x < 0 || s.x > S || s.y < 0 || s.y > S) this.shots.splice(k, 1);
+      }
+
+      for (let k = this.zones.length - 1; k >= 0; k--) {
+        const z = this.zones[k], ei = 1 - z.owner, e = this.balls[ei];
+        z.life -= dt; z.arm = Math.max(0, z.arm - dt);
+        let remove = z.life <= 0;
+        if (Math.hypot(e.x - z.x, e.y - z.y) < e.r + z.r && z.arm <= 0) {
+          if (z.kind === "bomb") { this.damage(ei, z.dmg); this.event("boom", z.x, z.y, z.r, z.owner); remove = true; }
+          else { z.tick -= dt; if (z.tick <= 0) { z.tick = 0.5; this.damage(ei, z.dmg * 0.5); } }
+        }
+        if (remove) this.zones.splice(k, 1);
+      }
+    }
+    // null = 진행 중, -1 = 무승부, 0/1 = 승자
+    winner() {
+      const [a, b] = this.balls;
+      if (a.hp <= 0 && b.hp <= 0) return -1;
+      if (a.hp <= 0) return 1;
+      if (b.hp <= 0) return 0;
+      if (this.time >= C.roundLimit) {
+        const p = a.hp / a.max, q = b.hp / b.max;
+        return p === q ? -1 : p > q ? 0 : 1;
+      }
+      return null;
+    }
+    snapshot() {
+      const events = this.events; this.events = [];
+      return {
+        b: this.balls.map(b => ({ x: Math.round(b.x), y: Math.round(b.y), r: Math.round(b.r), hp: Math.ceil(b.hp), max: Math.floor(b.max),
+          sh: b.shield > 0, sl: b.slow > 0, sp: b.spike > 0, dr: b.drain > 0, hit: b.hit > 0, ch: b.charge > 0, air: b.air > 0, st: b.stun > 0 })),
+        s: this.shots.map(s => ({ id: s.id, x: Math.round(s.x), y: Math.round(s.y), r: s.r, k: s.kind, o: s.owner })),
+        z: this.zones.map(z => ({ id: z.id, x: Math.round(z.x), y: Math.round(z.y), r: z.r, k: z.kind, o: z.owner })),
+        e: events,
+      };
+    }
+  }
+  window.Sim = Sim;
+})();
+</script>
+<script>
+// 매치 진행(선택→조준→전투, 3판 2선승). 방장 브라우저(또는 혼자 하기)에서만 실행됩니다.
+(function () {
+  const C = window.CONFIG;
+  const byId = () => Object.fromEntries(window.MEMES.map(m => [m.id, m]));
+
+  // side: { name, balls: {id: level} | null(봇), send(msg) }
+  class Match {
+    constructor(sides, onEnd) {
+      this.memes = byId();
+      this.vsBot = sides.some(s => !s.balls);
+      this.sides = sides.map(s => ({ ...s, score: 0, rerolls: s.balls ? 1 : 0, left: false }));
+      this.spectators = [];
+      this.round = 0; this.phase = "start"; this.forfeit = null; this.onEnd = onEnd;
+      this.run();
+    }
+    sleep(sec) { return new Promise(r => setTimeout(r, sec * 1000)); }
+    async until(sec, ready) {
+      const end = Date.now() + sec * 1000;
+      while (Date.now() < end && this.forfeit === null && !ready()) await this.sleep(0.1);
+    }
+    info() { return { names: this.sides.map(s => s.name), score: this.sides.map(s => s.score), round: this.round }; }
+    broadcast(msg) {
+      this.sides.forEach((s, i) => { if (s.send && !s.left) s.send({ ...msg, you: i }); });
+      this.spectators.forEach(send => send({ ...msg, you: -1 }));
+    }
+    watch(send) {
+      this.spectators.push(send);
+      send({ type: "spectate", ...this.info(), you: -1, picks: this.phase === "pick" ? null : this.picks });
+    }
+    offer(side) {
+      const pool = side.balls
+        ? Object.keys(side.balls).filter(id => Object.hasOwn(this.memes, id))
+        : window.MEMES.filter(m => C.rarity[m.rarity].rank <= 3).map(m => m.id);
+      if (!pool.length) pool.push(C.starters[0]);
+      const out = [];
+      while (out.length < 3 && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      return out;
+    }
+    level(side, id) {
+      const lv = side.balls ? Number(side.balls[id]) || 1 : 1;
+      return Math.max(1, Math.min(C.maxLevel, Math.floor(lv)));
+    }
+    sendOffer(i) {
+      const s = this.sides[i];
+      if (!s.send) return;
+      s.send({ type: "pick", ...this.info(), you: i, options: s.options, rerolls: s.rerolls, time: C.pickTime,
+        levels: Object.fromEntries(s.options.map(id => [id, this.level(s, id)])) });
+    }
+    // 플레이어 입력
+    input(i, msg) {
+      const s = this.sides[i];
+      if (!s || s.left) return;
+      if (msg.type === "pick" && this.phase === "pick" && !s.choice && s.options.includes(msg.id)) s.choice = msg.id;
+      else if (msg.type === "reroll" && this.phase === "pick" && !s.choice && s.rerolls > 0) { s.rerolls--; s.options = this.offer(s); this.sendOffer(i); }
+      else if (msg.type === "aim" && this.phase === "aim" && Number.isFinite(msg.angle)) s.angle = msg.angle;
+      else if (msg.type === "emote" && C.emotes[msg.index]) this.broadcast({ type: "emote", side: i, emote: C.emotes[msg.index] });
+      else if (msg.type === "leave") { s.left = true; if (this.forfeit === null) this.forfeit = i; }
+    }
+    async playRound() {
+      this.round++; this.phase = "pick";
+      this.sides.forEach((s, i) => {
+        s.options = this.offer(s); s.choice = null; s.angle = null;
+        if (s.balls) this.sendOffer(i);
+        else s.choice = s.options[Math.floor(Math.random() * s.options.length)];
+      });
+      const [a, b] = this.sides;
+      await this.until(C.pickTime, () => a.choice && b.choice);
+      if (this.forfeit !== null) return;
+      this.sides.forEach(s => { s.choice = s.choice || s.options[0]; });
+      this.picks = [a.choice, b.choice];
+
+      this.phase = "aim";
+      this.broadcast({ type: "aim", ...this.info(), picks: this.picks, time: C.aimTime });
+      this.sides.forEach((s, i) => { if (!s.balls) s.angle = (i ? Math.PI : 0) + (Math.random() - 0.5) * 1.2; });
+      await this.until(C.aimTime, () => a.angle !== null && b.angle !== null);
+      if (this.forfeit !== null) return;
+
+      this.phase = "fight";
+      const sim = new window.Sim(this.memes[a.choice], this.level(a, a.choice), a.angle ?? 0,
+        this.memes[b.choice], this.level(b, b.choice), b.angle ?? Math.PI);
+      this.broadcast({ type: "fight", ...this.info(), picks: this.picks, state: sim.snapshot() });
+      await this.sleep(1.2);
+      let winner = null, acc = 0, last = performance.now();
+      while (winner === null && this.forfeit === null) {
+        await this.sleep(0.05);
+        const now = performance.now();
+        acc += Math.min(1.2, (now - last) / 1000); last = now; // 탭이 뒤로 가도 이어서 진행
+        while (acc >= 1 / 60 && winner === null) { sim.step(1 / 60); acc -= 1 / 60; winner = sim.winner(); }
+        this.broadcast({ type: "state", state: sim.snapshot() });
+      }
+      if (this.forfeit !== null) return;
+      if (winner >= 0) this.sides[winner].score++;
+      this.phase = "roundEnd";
+      this.broadcast({ type: "roundEnd", ...this.info(), winner });
+      await this.sleep(C.roundEndTime);
+    }
+    async run() {
+      await this.sleep(0); // 생성자 호출이 끝난 뒤 시작
+      const [a, b] = this.sides;
+      while (this.forfeit === null && a.score < C.roundsToWin && b.score < C.roundsToWin && this.round < 6) await this.playRound();
+      let winner = -1;
+      if (this.forfeit !== null) winner = 1 - this.forfeit;
+      else if (a.score !== b.score) winner = a.score > b.score ? 0 : 1;
+      this.phase = "done";
+      this.broadcast({ type: "matchEnd", ...this.info(), winner, vsBot: this.vsBot });
+      if (this.onEnd) this.onEnd();
+    }
+  }
+  window.Match = Match;
+})();
+</script>
+<script>
+// 친구 대결: PeerJS(WebRTC). 별도 서버 없이 방 코드로 브라우저끼리 직접 연결합니다.
+(function () {
+  const PREFIX = "memeball-v1-";
+  const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const code = () => Array.from({ length: 5 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join("");
+
+  const Net = {
+    peer: null, conns: [],
+    available() { return typeof window.Peer === "function"; },
+    host(on) {
+      this.close();
+      const room = code();
+      const peer = this.peer = new window.Peer(PREFIX + room);
+      peer.on("open", () => on.ready(room));
+      peer.on("error", e => on.error(e.type || String(e)));
+      peer.on("connection", conn => {
+        this.conns.push(conn);
+        conn.on("data", d => { if (d && typeof d === "object") on.data(conn, d); });
+        conn.on("close", () => { this.conns = this.conns.filter(c => c !== conn); on.gone(conn); });
+      });
+    },
+    join(room, on) {
+      this.close();
+      const peer = this.peer = new window.Peer();
+      peer.on("error", e => on.error(e.type || String(e)));
+      peer.on("open", () => {
+        const conn = peer.connect(PREFIX + room.trim().toUpperCase(), { reliable: true });
+        this.conns = [conn];
+        conn.on("open", () => on.ready(conn));
+        conn.on("data", d => { if (d && typeof d === "object") on.data(conn, d); });
+        conn.on("close", () => on.gone(conn));
+      });
+    },
+    close() {
+      const p = this.peer;
+      this.peer = null; this.conns = [];
+      if (p) p.destroy();
+    },
+  };
+  window.Net = Net;
+})();
+</script>
+<script>
+// 화면과 저장
+(function () {
+  const C = window.CONFIG, MEMES = window.MEMES, M = Object.fromEntries(MEMES.map(m => [m.id, m]));
+  const $ = (s, r = document) => r.querySelector(s);
+  const KEY = "memeball-save-v1";
+  const K = 540 / C.arena;
+
+  // el("div.card", {onclick}, child, "text") — 글자는 항상 textContent로 넣어 안전
+  function el(sel, props, ...kids) {
+    const [tag, ...cls] = sel.split(".");
+    const n = document.createElement(tag || "div");
+    if (cls.length) n.className = cls.join(" ");
+    for (const [k, v] of Object.entries(props || {})) {
+      if (k === "style") n.style.cssText = v; else n[k] = v;
+    }
+    n.append(...kids.flat().filter(x => x !== null && x !== undefined && x !== false));
+    return n;
+  }
+  const btn = (label, cls, fn, props) => el("button.btn" + (cls ? "." + cls : ""), { ...props, onclick: e => { beep(500, 0.04); fn(e); } }, label);
+
+  // ---------- 저장 ----------
+  const today = () => Math.floor((Date.now() + 9 * 3600e3) / 86400e3);
+  function fresh() {
+    return { name: "플레이어" + Math.floor(100 + Math.random() * 900), coins: C.startCoins,
+      balls: Object.fromEntries(C.starters.map(id => [id, { count: 0, level: 1 }])),
+      favorite: C.starters[0], wins: 0, losses: 0, streak: 0, best: 0, pity: 0, rolls: 0,
+      dailyDay: 0, dailyIndex: 0, codes: {}, questDay: 0, quests: {}, claimed: {}, history: [],
+      settings: { sound: true, shake: true } };
+  }
+  let P = fresh();
+  try { P = { ...P, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) { /* 저장 불가 환경 */ }
+  if (!M[P.favorite]) P.favorite = C.starters[0];
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) { /* 무시 */ } }
+  function quests() { if (P.questDay !== today()) { P.questDay = today(); P.quests = {}; P.claimed = {}; } }
+  function progress(id, n) { quests(); P.quests[id] = (P.quests[id] || 0) + n; }
+  const myBalls = () => Object.fromEntries(Object.entries(P.balls).filter(([id]) => M[id]).map(([id, b]) => [id, b.level]));
+
+  // ---------- 소리 ----------
+  let audio;
+  function beep(freq, dur = 0.08) {
+    if (!P.settings.sound) return;
+    try {
+      audio = audio || new AudioContext();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "triangle"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.08, audio.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + dur);
+      o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+    } catch (e) { /* 소리 없음 */ }
+  }
+
+  function toast(msg, bad) {
+    const t = el("div.toast" + (bad ? ".bad" : ""), null, msg);
+    $("#toasts").append(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+
+  // ---------- 밈 볼 그리기 (gif / 영상 / 이모지) ----------
+  function ball(m, size) {
+    const [r, g, b] = m.color;
+    const n = el("div.ball", { style: `width:${size}px;height:${size}px;background:radial-gradient(circle at 35% 28%,#fff 0,rgb(${r},${g},${b}) 42%,rgb(${r * .6 | 0},${g * .6 | 0},${b * .6 | 0}) 100%)` });
+    if (!m.media) n.append(el("span", { style: `font-size:${size * 0.56}px` }, m.emoji));
+    else if (/\.(mp4|webm)$/i.test(m.media)) {
+      const v = el("video", { src: m.media, autoplay: true, loop: true, muted: true, playsInline: true });
+      n.append(v);
+    } else {
+      const img = el("img", { src: m.media, alt: m.name, draggable: false });
+      img.onerror = () => { img.replaceWith(el("span", { style: `font-size:${size * 0.56}px` }, m.emoji)); }; // 파일이 없으면 이모지
+      n.append(img);
+    }
+    return n;
+  }
+  const rar = m => C.rarity[m.rarity];
+
+  // ---------- 로비 ----------
+  let queuedView = null;
+  function refresh() {
+    quests(); save();
+    $("#coins").textContent = "🪙 " + P.coins;
+    $("#record").textContent = `${P.wins}승 ${P.losses}패 · 🔥 ${P.streak}연승`;
+    $("#daily").textContent = P.dailyDay === today() ? "🎁 받음 ✔" : "🎁 출석 보상 ❗";
+    $("#myName").textContent = "👤 " + P.name;
+    const hero = $("#hero");
+    if (hero.dataset.id !== P.favorite) {
+      hero.dataset.id = P.favorite;
+      hero.replaceChildren(ball(M[P.favorite], 230));
+      $("#heroName").textContent = M[P.favorite].name;
+    }
+  }
+
+  // ---------- 창 ----------
+  function closeWindow() { $("#modal").replaceChildren(); queuedView = null; }
+  function windowBox(title, ...body) {
+    $("#modal").replaceChildren(el("div.shade", null, el("div.window", null,
+      el("h2", null, title), btn("✕", "red.close", () => { if (queuedView === "friends" && !match && !guest) Net.close(), hostRoom = null; closeWindow(); }), ...body)));
+  }
+  function open(name) { queuedView = name; views[name](); }
+  function rerender() { if (queuedView && queuedView !== "friends" && queuedView !== "help") views[queuedView](); }
+
+  let filter = "All", selected = null;
+  const sorted = () => [...MEMES].sort((a, b) => rar(b).rank - rar(a).rank || a.id.localeCompare(b.id));
+  function card(m, owned, fn) {
+    return el("button.card" + (owned ? "" : ".locked"), { style: `border-color:${rar(m).color}`, onclick: fn },
+      owned ? ball(m, 88) : el("div.unknown", null, "❔"),
+      el("b", null, owned ? m.name : "???"),
+      el("small", { style: `color:${rar(m).color}` }, rar(m).name + (owned ? " · Lv." + owned.level : "")));
+  }
+
+  function rollOne() {
+    P.pity++; P.rolls++;
+    const forced = P.pity >= C.pity;
+    const keys = C.rarityOrder.filter(k => (!forced || C.rarity[k].rank >= 4) && MEMES.some(m => m.rarity === k));
+    let x = Math.random() * keys.reduce((s, k) => s + C.rarity[k].chance, 0), key = keys[keys.length - 1];
+    for (const k of keys) { x -= C.rarity[k].chance; if (x <= 0) { key = k; break; } }
+    if (C.rarity[key].rank >= 4) P.pity = 0;
+    const pool = MEMES.filter(m => m.rarity === key), m = pool[Math.floor(Math.random() * pool.length)];
+    const isNew = !P.balls[m.id];
+    if (isNew) P.balls[m.id] = { count: 0, level: 1 }; else P.balls[m.id].count++;
+    return { m, isNew };
+  }
+  function roll(n) {
+    const cost = n === 10 ? C.roll10Cost : C.rollCost;
+    if (P.coins < cost) return toast("코인이 부족해요! 배틀로 모아보세요.", true);
+    P.coins -= cost;
+    const results = Array.from({ length: n }, rollOne);
+    progress("roll", n); refresh(); rerender();
+    const box = el("div.shade.dark", null, el("div.egg", null, "🎁"));
+    $("#popup").replaceChildren(box);
+    [0, 1, 2, 3, 4].forEach(i => setTimeout(() => beep(300 + i * 90), i * 130));
+    setTimeout(() => {
+      box.replaceChildren(
+        el("div.results" + (n === 1 ? ".single" : ""), null, results.map(({ m, isNew }, i) =>
+          el("div.reveal", { style: `border-color:${rar(m).color};animation-delay:${i * 0.08}s` },
+            ball(m, n === 1 ? 210 : 108), el("b", null, m.name),
+            el("small", { style: `color:${rar(m).color}` }, rar(m).name),
+            el("em", { style: isNew ? "color:#ffc828" : "" }, isNew ? "✨ NEW!" : "중복 +1")))),
+        btn("확인", "green.big", () => $("#popup").replaceChildren()));
+      beep(900, 0.2);
+    }, 800);
+  }
+
+  const views = {
+    gacha() {
+      windowBox("🎰 밈 뽑기", el("div.row", { style: "gap:20px" },
+        el("div.panel.center", { style: "width:560px;height:480px" },
+          el("div", { style: "font-size:150px" }, "🎁"),
+          el("h3.yellow", null, `전설 이상 확정까지 ${C.pity - P.pity}회`),
+          el("p.dim", null, `보유 코인 🪙 ${P.coins}`),
+          el("div.row", { style: "gap:20px" },
+            btn(`1회 뽑기\n🪙 ${C.rollCost}`, "blue.big", () => roll(1)),
+            btn(`10회 뽑기\n🪙 ${C.roll10Cost}`, "pink.big", () => roll(10)))),
+        el("div.panel.center", { style: "width:340px;height:480px" }, el("h3", null, "확률표"),
+          C.rarityOrder.map(k => el("div.odds", { style: `border-color:${C.rarity[k].color};color:${C.rarity[k].color}` },
+            el("span", null, C.rarity[k].name), el("span", { style: "color:#fff" }, C.rarity[k].chance + "%"))))));
+    },
+    inventory() {
+      if (!selected || !P.balls[selected]) selected = P.favorite;
+      const m = M[selected], o = P.balls[selected], mult = 1 + C.levelBonus * (o.level - 1), maxed = o.level >= C.maxLevel;
+      windowBox("🎒 내 볼",
+        el("div.tabs", null, ["All", ...C.rarityOrder].map(k => btn(k === "All" ? "전체" : C.rarity[k].name, filter === k ? "purple.small" : "ink.small", () => { filter = k; views.inventory(); }))),
+        el("div.row", { style: "gap:16px" },
+          el("div.grid", { style: "width:636px;height:440px" }, sorted().filter(x => P.balls[x.id] && (filter === "All" || x.rarity === filter))
+            .map(x => card(x, P.balls[x.id], () => { selected = x.id; views.inventory(); }))),
+          el("div.panel.center.detail", null, ball(m, 130), el("h3", null, m.name),
+            el("small", { style: `color:${rar(m).color}` }, `${rar(m).name} · Lv.${o.level}`),
+            el("p", null, `❤ 체력 ${Math.floor(m.hp * mult)}　⚔ 공격 ${Math.floor(m.damage * mult)}\n⚡ 속도 ${m.speed}　⏱ 스킬 ${m.cd}초`),
+            el("p.dim", null, m.desc),
+            btn(maxed ? "최대 레벨" : `⬆ 강화 (중복 ${o.count}/${o.level})`, !maxed && o.count >= o.level ? "green" : "ink", () => {
+              if (maxed || o.count < o.level) return toast("중복 볼이 부족하거나 최대 레벨이에요.", true);
+              o.count -= o.level; o.level++; refresh(); views.inventory(); toast(`레벨 ${o.level} 달성!`);
+            }),
+            btn(P.favorite === m.id ? "★ 대표 볼" : "☆ 대표로 설정", "yellow", () => { P.favorite = m.id; refresh(); views.inventory(); }))));
+    },
+    dex() {
+      windowBox(`📖 밈 도감  ${MEMES.filter(m => P.balls[m.id]).length} / ${MEMES.length}`,
+        el("div.grid", { style: "width:940px;height:490px" }, sorted().map(m => card(m, P.balls[m.id], () => toast(P.balls[m.id] ? `${m.name}: ${m.desc}` : "아직 못 뽑은 밈이에요!")))));
+    },
+    quests() {
+      quests();
+      windowBox("📜 오늘의 퀘스트", C.quests.map(q => {
+        const n = Math.min(P.quests[q.id] || 0, q.goal), done = P.claimed[q.id];
+        return el("div.panel.quest", null, el("div", { style: "flex:1" }, el("h3", null, q.name),
+          el("div.progress", null, el("i", { style: `width:${n / q.goal * 100}%` }), el("span", null, `${n} / ${q.goal}`))),
+          btn(done ? "완료 ✔" : `🪙 ${q.reward} 받기`, !done && n >= q.goal ? "green" : "ink", () => {
+            if (done || n < q.goal) return;
+            P.claimed[q.id] = true; P.coins += q.reward; refresh(); views.quests(); toast(`+${q.reward} 코인!`);
+          }));
+      }), el("p.dim.center", null, "매일 자정(한국 시간)에 초기화됩니다."));
+    },
+    record() {
+      windowBox("🏆 내 전적",
+        el("h3.center", null, `${P.wins}승 ${P.losses}패 · 최고 연승 ${P.best} · 총 뽑기 ${P.rolls}회`),
+        el("div.history", null, P.history.length ? P.history.map(h => el("div.panel.odds", null,
+          el("span", { style: `color:${h.r === "승" ? "#32cd78" : h.r === "패" ? "#f04650" : "#fff"}` }, h.r), el("span", null, "vs " + h.vs), el("span", null, h.score)))
+          : el("p.dim.center", null, "아직 기록이 없어요.")));
+    },
+    settings() {
+      const name = el("input", { value: P.name, maxLength: 10 }), code = el("input", { placeholder: "코드를 입력하세요", maxLength: 30 });
+      windowBox("⚙️ 설정 · 코드",
+        el("div.row.mid", null,
+          btn("🔊 효과음: " + (P.settings.sound ? "켜짐" : "꺼짐"), P.settings.sound ? "green.big" : "ink.big", () => { P.settings.sound = !P.settings.sound; save(); views.settings(); }),
+          btn("📳 흔들림: " + (P.settings.shake ? "켜짐" : "꺼짐"), P.settings.shake ? "green.big" : "ink.big", () => { P.settings.shake = !P.settings.shake; save(); views.settings(); })),
+        el("h3.center.yellow", null, "닉네임"),
+        el("div.row.mid", null, name, btn("변경", "blue", () => { P.name = name.value.trim() || P.name; refresh(); toast("닉네임을 바꿨어요."); })),
+        el("h3.center.yellow", null, "🎟 코드"),
+        el("div.row.mid", null, code, btn("사용", "blue", () => {
+          const c = code.value.trim().toUpperCase();
+          if (!Object.hasOwn(C.codes, c)) return toast("없는 코드예요.", true);
+          if (P.codes[c]) return toast("이미 사용한 코드예요.", true);
+          P.codes[c] = true; P.coins += C.codes[c]; refresh(); toast(`+${C.codes[c]} 코인!`);
+        })),
+        el("div.row.mid", null, btn("💾 저장 백업 복사", "ink", () => {
+          navigator.clipboard.writeText(JSON.stringify(P)).then(() => toast("복사했어요. 메모장에 보관하세요."), () => toast("복사할 수 없어요.", true));
+        }), btn("📥 백업 불러오기", "ink", () => {
+          try {
+            const d = JSON.parse(prompt("백업 내용을 붙여넣으세요") || "null");
+            if (!d || typeof d.balls !== "object" || !Number.isFinite(d.coins)) throw 0;
+            P = { ...fresh(), ...d }; if (!M[P.favorite]) P.favorite = C.starters[0];
+            refresh(); toast("불러왔어요.");
+          } catch (e) { toast("올바른 백업이 아니에요.", true); }
+        })));
+    },
+    help() {
+      windowBox("❓ 게임 방법", [["뽑기", "코인으로 밈 볼을 뽑아요."], ["선택", "라운드마다 내 볼 3개 중 하나! 다시 뽑기는 매치당 1번."],
+        ["조준", "경기장을 눌러 발사 방향을 정해요."], ["전투", "볼이 튕기며 스킬을 자동 사용. 3판 2선승!"], ["강화", "중복 볼로 레벨을 올려요."]]
+        .map(([a, b], i) => el("div.panel.step", null, el("i", null, String(i + 1)), el("b", null, a), el("span", null, b))));
+    },
+    friends() {
+      const input = el("input", { placeholder: "방 코드 5자리", maxLength: 5, value: invited || "" });
+      windowBox("🤝 친구 대결",
+        el("div.row", { style: "gap:20px" },
+          el("div.panel.center", { style: "width:450px;height:420px" }, el("h3.yellow", null, "방 만들기"),
+            hostRoom ? [el("div.code", null, hostRoom), el("p.dim", null, "친구에게 코드나 링크를 보내세요.\n들어오면 자동으로 시작해요."),
+              btn("🔗 초대 링크 복사", "purple.big", () => {
+                const url = location.origin + location.pathname + "?room=" + hostRoom;
+                navigator.clipboard.writeText(url).then(() => toast("초대 링크를 복사했어요!"), () => prompt("이 링크를 복사하세요", url));
+              })] : btn("방 만들기", "green.big", hostGame)),
+          el("div.panel.center", { style: "width:450px;height:420px" }, el("h3.yellow", null, "방 들어가기"), input,
+            btn("참가", "pink.big", () => joinGame(input.value)))),
+        el("p.dim.center", null, "두 번째로 들어온 친구부터는 관전자가 됩니다. 방장은 게임 창을 닫지 마세요."));
+    },
+  };
+
+  // ---------- 연결 ----------
+  let match = null;       // 내가 진행하는 매치 (혼자 하기 / 방장)
+  let guest = null;       // 참가자일 때의 연결
+  let hostRoom = null, opponent = null, invited = new URLSearchParams(location.search).get("room");
+  const watchers = new Map();
+  const cleanName = n => String(n || "친구").slice(0, 10);
+
+  function netReady() {
+    if (Net.available()) return true;
+    toast("연결 라이브러리를 불러오지 못했어요. 인터넷을 확인하세요.", true);
+    return false;
+  }
+  function hostGame() {
+    if (!netReady()) return;
+    leaveRoom();
+    toast("방을 만드는 중...");
+    Net.host({
+      ready(room) { hostRoom = room; if (queuedView === "friends") views.friends(); },
+      data(conn, d) {
+        if (d.type === "hello") {
+          const send = msg => { if (conn.open) conn.send(msg); };
+          if (!opponent) {
+            opponent = { conn, send, name: cleanName(d.name), balls: d.balls && typeof d.balls === "object" ? d.balls : {} };
+            startPvp();
+          } else if (match && match.phase !== "done") {
+            watchers.set(conn, send);
+            match.watch(send);
+          } else send({ type: "busy" });
+        } else if (opponent && conn === opponent.conn) {
+          if (d.type === "rematch") { if (match && match.phase === "done") { opponent.wants = true; toast(opponent.name + "님이 다시 하자고 해요!"); tryRematch(); } }
+          else if (match) match.input(1, d);
+        }
+      },
+      gone(conn) {
+        watchers.delete(conn);
+        if (opponent && conn === opponent.conn) {
+          if (match && match.phase !== "done") match.input(1, { type: "leave" });
+          opponent = null;
+          toast("친구와의 연결이 끊겼어요.", true);
+        }
+      },
+      error(type) { hostRoom = null; toast("연결 오류: " + type, true); if (queuedView === "friends") views.friends(); },
+    });
+  }
+  let wantRematch = false;
+  function startPvp() {
+    wantRematch = false; opponent.wants = false;
+    match = new Match([{ name: P.name, balls: myBalls(), send: onMessage }, { name: opponent.name, balls: opponent.balls, send: opponent.send }]);
+    for (const send of watchers.values()) match.watch(send);
+  }
+  function tryRematch() { if (wantRematch && opponent && opponent.wants && opponent.conn.open) startPvp(); }
+  function joinGame(room) {
+    if (!/^[A-Za-z0-9]{5}$/.test(room.trim())) return toast("방 코드 5자리를 입력하세요.", true);
+    if (!netReady()) return;
+    leaveRoom();
+    toast("접속 중...");
+    Net.join(room, {
+      ready(conn) { guest = conn; conn.send({ type: "hello", name: P.name, balls: myBalls() }); },
+      data(conn, d) {
+        if (d.type === "busy") { toast("지금은 들어갈 수 없는 방이에요.", true); leaveRoom(); }
+        else onMessage(d);
+      },
+      gone() { if (guest) { toast("방장과의 연결이 끊겼어요.", true); toLobby(); } },
+      error(type) { toast(type === "peer-unavailable" ? "그런 방이 없어요." : "연결 오류: " + type, true); leaveRoom(); },
+    });
+  }
+  function leaveRoom() {
+    const g = guest;
+    guest = null; hostRoom = null; opponent = null; watchers.clear(); match = null;
+    if (g || Net.peer) Net.close();
+  }
+  function startBot() {
+    leaveRoom();
+    match = new Match([{ name: P.name, balls: myBalls(), send: onMessage }, { name: "🤖 연습 봇", balls: null }]);
+  }
+  function act(msg) {
+    if (guest) { if (guest.open) guest.send(msg); }
+    else if (match) match.input(0, msg);
+  }
+  function toLobby() {
+    battle = null;
+    $("#battle").replaceChildren(); $("#battle").hidden = true; $("#lobby").hidden = false;
+    leaveRoom(); refresh();
+  }
+
+  // ---------- 전투 화면 ----------
+  let battle = null, timer = 0;
+  function countdown(sec, node) {
+    clearInterval(timer);
+    node.textContent = sec;
+    timer = setInterval(() => { if (--sec < 0) clearInterval(timer); else node.textContent = sec; }, 1000);
+  }
+  function buildBattle(spectator) {
+    closeWindow(); $("#popup").replaceChildren();
+    $("#lobby").hidden = true;
+    const root = $("#battle"); root.hidden = false;
+    const hud = [0, 1].map(i => ({ name: el("b.n" + i), fill: el("i.f" + i), hp: el("span") }));
+    const score = el("div.score", null, "0 : 0");
+    const arena = el("div.arena"), overlay = el("div.overlay"), status = el("div.status"), time = el("div.timer");
+    const side = i => el("div.side", null, hud[i].name, el("div.hpbar", null, hud[i].fill, hud[i].hp));
+    root.replaceChildren(el("div.hud", null, side(0), score, side(1)), arena, status, time,
+      spectator ? "" : el("div.emotes", null, el("p.dim", null, "감정 표현"), C.emotes.map((e, i) => btn(e, "ink.emote", () => act({ type: "emote", index: i })))),
+      btn(spectator ? "관전 나가기" : "나가기 / 항복", "red.leave", () => {
+        if (battle && !battle.done && !spectator) { act({ type: "leave" }); record(false, false, !!battle.vsBot, true); }
+        const g = guest; const b = battle; setTimeout(() => { if (g === guest && b === battle) toLobby(); }, g || opponent ? 400 : 0);
+      }), overlay);
+    battle = { spectator, hud, score, arena, overlay, status, time, balls: [], shots: new Map(), zones: new Map(), you: -1, aiming: false, aimLine: null, done: false, vsBot: !guest && !opponent };
+    arena.onpointerdown = e => {
+      if (!battle.aiming) return;
+      const r = arena.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width * C.arena, y = (e.clientY - r.top) / r.height * C.arena;
+      const angle = Math.atan2(y - C.arena / 2, x - (battle.you ? C.arena - 130 : 130));
+      battle.aimLine.style.transform = `rotate(${angle}rad)`;
+      act({ type: "aim", angle });
+      status.textContent = "조준 완료!"; beep(800);
+    };
+  }
+  function hud(d) {
+    if (d.names) d.names.forEach((n, i) => { battle.hud[i].name.textContent = n; });
+    if (d.score) battle.score.textContent = d.score.join(" : ");
+  }
+  function place(node, x, y) { node.style.left = x * K + "px"; node.style.top = y * K + "px"; }
+  function placeBalls(picks) {
+    battle.arena.replaceChildren(); battle.shots.clear(); battle.zones.clear(); battle.aimLine = null;
+    battle.balls = picks.map((id, i) => {
+      const m = M[id], wrap = el("div.actor.p" + i), b = ball(m, m.radius * 2 * K), tag = el("div.tag");
+      wrap.append(b, tag); place(wrap, i ? C.arena - 130 : 130, C.arena / 2);
+      battle.arena.append(wrap);
+      battle.hud[i].fill.style.width = "100%"; battle.hud[i].hp.textContent = m.name;
+      return { wrap, b, tag };
+    });
+  }
+  function showPick(d) {
+    battle.arena.replaceChildren(); battle.balls = [];
+    const time = el("div.picktime");
+    battle.overlay.replaceChildren(el("div.pickbox", null, el("h2", null, `ROUND ${d.round} · 출전할 볼을 고르세요!`), time,
+      el("div.row.mid", null, d.options.map(id => {
+        const m = M[id];
+        return el("button.choice", { style: `border-color:${rar(m).color}`, onclick: () => {
+          act({ type: "pick", id }); battle.overlay.replaceChildren();
+          battle.status.textContent = `${m.name} 선택!\n상대를 기다리는 중...`;
+        } }, ball(m, 130), el("small", { style: `color:${rar(m).color}` }, `${rar(m).name} Lv.${d.levels[id]}`), el("b", null, m.name),
+          el("small", null, `❤ ${m.hp}　⚔ ${Math.round(m.damage)}　⚡ ${m.speed}`), el("p", null, m.desc));
+      })), d.rerolls > 0 ? btn(`🎲 다시 뽑기 (${d.rerolls})`, "purple", () => act({ type: "reroll" })) : ""));
+    countdown(d.time, time);
+  }
+  function floating(x, y, text, color, big) {
+    const t = el("div.float" + (big ? ".big" : ""), { style: `color:${color}` }, text);
+    place(t, x, y); battle.arena.append(t); setTimeout(() => t.remove(), 750);
+  }
+  function effect(cls, x, y, style) {
+    const n = el("div." + cls, { style: style || "" });
+    place(n, x, y); battle.arena.append(n); setTimeout(() => n.remove(), 420);
+  }
+  function shake() {
+    if (P.settings.shake) battle.arena.animate([{ translate: "-6px 3px" }, { translate: "5px -4px" }, { translate: "0 0" }], 120);
+  }
+  const SHOT = { joowon: "🗯️", tear: "💧", ice: "❄️", minion: "👻", star: "⭐" };
+  function syncList(list, map, make) {
+    const seen = new Set();
+    for (const s of list) {
+      seen.add(s.id);
+      let n = map.get(s.id);
+      if (!n) { n = make(s); map.set(s.id, n); battle.arena.append(n); }
+      place(n, s.x, s.y);
+    }
+    for (const [id, n] of map) if (!seen.has(id)) { n.remove(); map.delete(id); }
+  }
+  function applyState(st) {
+    st.b.forEach((d, i) => {
+      const a = battle.balls[i];
+      if (!a) return;
+      place(a.wrap, d.x, d.y);
+      a.b.style.transform = `translateY(${d.air ? -46 : 0}px) scale(${d.r * 2 * K / parseFloat(a.b.style.width) * (d.air ? 1.3 : 1)}) rotate(${d.hit ? Math.random() * 28 - 14 : d.st ? Math.sin(Date.now() / 40) * 10 : 0}deg)`;
+      a.tag.textContent = (d.sh ? "🛡️" : "") + (d.sl ? "🧊" : "") + (d.sp ? "💢" : "") + (d.dr ? "🩸" : "") + (d.ch ? "⚠️" : "") + (d.air ? "☁️" : "") + (d.st ? "💫" : "");
+      battle.hud[i].fill.style.width = Math.max(0, d.hp / d.max * 100) + "%";
+      battle.hud[i].hp.textContent = `${d.hp} / ${d.max}`;
+    });
+    syncList(st.s, battle.shots, s => el("div.shot", { style: `font-size:${s.r * 2.2 * K}px` }, SHOT[s.k] || "●"));
+    syncList(st.z, battle.zones, z => el(`div.zone.${z.k === "bomb" ? "bomb" : "poison"}.o${z.o ? 1 : 0}`, { style: `width:${z.r * 2 * K}px;height:${z.r * 2 * K}px` }, z.k === "bomb" ? "💣" : ""));
+    for (const e of st.e) {
+      if (e.k === "dmg") floating(e.x, e.y, "-" + e.v, e.w ? "#ff4b8c" : "#4aa5ff");
+      else if (e.k === "heal") floating(e.x, e.y, "+" + e.v, "#32cd78");
+      else if (e.k === "clash") { effect("burst", e.x, e.y); beep(180); shake(); }
+      else if (e.k === "lift") { floating(e.x, e.y, "나는 주원!", "#ffc828", false); beep(700, 0.15); }
+      else if (e.k === "slam") { effect("burst.boom", e.x, e.y); beep(80, 0.3); shake(); }
+      else if (e.k === "boom") { effect("burst.boom", e.x, e.y); beep(90, 0.25); shake(); }
+      else if (e.k === "beam") { effect("beam", e.x, e.y, `transform:rotate(${e.v}rad)`); beep(1200, 0.2); }
+    }
+  }
+  function banner(title, color, sub, ...extra) {
+    battle.overlay.replaceChildren(el("div.banner", { style: `border-color:${color}` }, el("h1", { style: `color:${color}` }, title), el("p", null, sub), ...extra));
+  }
+  function record(won, draw, vsBot, quit, vs, score) {
+    let reward = 0;
+    if (won) { P.wins++; P.streak++; P.best = Math.max(P.best, P.streak); progress("win", 1); }
+    else if (!draw) { P.losses++; P.streak = 0; }
+    if (!quit) {
+      reward = C.reward[(vsBot ? "bot" : "pvp") + (won ? "Win" : "Lose")] + (won ? Math.min(P.streak - 1, 5) * 10 : 0);
+      progress("play", 1); P.coins += reward;
+    }
+    P.history = [{ r: won ? "승" : draw ? "무" : "패", vs: vs || "(중도 포기)", score: score || "-" }, ...P.history].slice(0, 20);
+    save();
+    return reward;
+  }
+
+  function onMessage(d) {
+    if (d.type === "pick") {
+      if (!battle || battle.spectator || battle.done) buildBattle(false);
+      battle.you = d.you; battle.aiming = false; hud(d);
+      battle.status.textContent = "볼 선택"; battle.time.textContent = "";
+      showPick(d);
+    } else if (d.type === "spectate") {
+      buildBattle(true); hud(d); battle.status.textContent = "👀 관전 중";
+      if (d.picks) placeBalls(d.picks);
+    } else if (!battle) return;
+    else if (d.type === "aim") {
+      battle.you = d.you; battle.overlay.replaceChildren(); hud(d); placeBalls(d.picks);
+      if (d.you < 0) return;
+      battle.aiming = true;
+      battle.status.textContent = "경기장을 눌러\n발사 방향을 정하세요";
+      battle.aimLine = el("div.aim", null, el("i"));
+      place(battle.aimLine, d.you ? C.arena - 130 : 130, C.arena / 2);
+      battle.aimLine.style.transform = `rotate(${d.you ? Math.PI : 0}rad)`;
+      battle.arena.append(battle.aimLine);
+      countdown(d.time, battle.time);
+    } else if (d.type === "fight") {
+      battle.aiming = false; clearInterval(timer); battle.time.textContent = "";
+      hud(d); placeBalls(d.picks); applyState(d.state);
+      battle.status.textContent = "FIGHT!";
+      banner("FIGHT!", "#ffc828", `${M[d.picks[0]].name}  VS  ${M[d.picks[1]].name}`);
+      const b = battle;
+      setTimeout(() => { if (battle === b) b.overlay.replaceChildren(); }, 1100);
+    } else if (d.type === "state") { if (battle.balls.length) applyState(d.state); }
+    else if (d.type === "roundEnd") {
+      hud(d); battle.status.textContent = "라운드 종료";
+      if (d.winner < 0) banner("DRAW", "#fff", "무승부");
+      else if (d.you < 0) banner("K.O.", "#ffc828", d.names[d.winner] + " 승리");
+      else if (d.winner === d.you) banner("WIN!", "#32cd78", "라운드 승리");
+      else banner("LOSE", "#f04650", "라운드 패배");
+      beep(700, 0.2);
+    } else if (d.type === "matchEnd") {
+      clearInterval(timer); hud(d);
+      battle.done = true; battle.aiming = false; battle.status.textContent = "경기 종료"; battle.time.textContent = "";
+      const score = d.score.join(" : ");
+      let title = "DRAW", color = "#fff", sub = score;
+      if (d.you < 0) { title = "GAME SET"; color = "#ffc828"; }
+      else {
+        const won = d.winner === d.you;
+        if (won) { title = "VICTORY!"; color = "#ffc828"; } else if (d.winner >= 0) { title = "DEFEAT"; color = "#f04650"; }
+        sub += `　·　🪙 +${record(won, d.winner < 0, d.vsBot, false, d.names[1 - d.you], score)}`;
+      }
+      const again = d.you < 0 ? "" : btn("🔁 다시 하기", "blue.big", e => {
+        if (d.vsBot) return startBot();
+        e.currentTarget.textContent = "상대 대기 중...";
+        if (guest) { if (guest.open) guest.send({ type: "rematch" }); }
+        else { wantRematch = true; tryRematch(); }
+      });
+      banner(title, color, sub, el("div.row.mid", null, again, btn("로비로", "green.big", toLobby)));
+    } else if (d.type === "emote") {
+      const a = battle.balls[d.side];
+      floating(a ? parseFloat(a.wrap.style.left) / K : d.side ? 470 : 130, a ? parseFloat(a.wrap.style.top) / K - 50 : 250, d.emote, "#fff", true);
+    }
+  }
+
+  // ---------- 시작 ----------
+  function resize() {
+    // 보이는 영역 기준(핀치 확대와 무관). 큰 화면에서도 1.15배까지만 커지게 제한
+    const w = document.documentElement.clientWidth || innerWidth, h = document.documentElement.clientHeight || innerHeight;
+    $("#root").style.transform = `translate(-50%,-50%) scale(${Math.min(w / 1280, h / 720, 1.15)})`;
+  }
+  addEventListener("resize", resize); addEventListener("orientationchange", () => setTimeout(resize, 200)); resize(); setTimeout(resize, 300);
+  addEventListener("beforeunload", save);
+
+  for (const [id, view] of [["m-gacha", "gacha"], ["m-inv", "inventory"], ["m-dex", "dex"], ["m-quest", "quests"], ["m-record", "record"], ["m-set", "settings"], ["m-help", "help"], ["m-friend", "friends"]])
+    $("#" + id).onclick = () => { beep(500, 0.04); open(view); };
+  $("#m-bot").onclick = startBot;
+  $("#daily").onclick = () => {
+    if (P.dailyDay === today()) return toast("내일 다시 받을 수 있어요.", true);
+    P.dailyIndex = P.dailyDay === today() - 1 ? P.dailyIndex % C.daily.length + 1 : 1;
+    P.dailyDay = today(); P.coins += C.daily[P.dailyIndex - 1];
+    refresh(); toast(`${P.dailyIndex}일차 보상 +${C.daily[P.dailyIndex - 1]} 코인!`);
+  };
+  refresh();
+  if (invited) open("friends");
+})();
+</script>
+<script>
+// 파일이 일부만 올라갔을 때 하얀 화면 대신 원인을 알려줍니다
+setTimeout(function () {
+  var root = document.getElementById('root');
+  var styled = root && getComputedStyle(root).position === 'absolute';
+  var scripted = !!(window.CONFIG && window.MEMES && window.Sim && window.Match && window.Net);
+  if (styled && scripted) return;
+  var m = document.createElement('div');
+  m.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99;background:#f04650;color:#fff;font:700 16px sans-serif;padding:14px;text-align:center;line-height:1.5';
+  m.textContent = '⚠️ 파일이 모두 올라가지 않았어요: ' + (styled ? '' : 'style.css ') + (scripted ? '' : 'js 폴더 ') + '를 찾을 수 없습니다. index.html 하나만 올리거나, 모든 파일을 저장소 맨 위에 올려주세요.';
+  document.body.prepend(m);
+}, 1000);
+</script>
+</body>
+</html>
